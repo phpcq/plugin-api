@@ -11,4 +11,11 @@
     <projectFiles>
         <directory name="src" />
     </projectFiles>
+
+    <issueHandlers>
+        <!-- Classes of the plugin API are meant to be extended by plugins. -->
+        <ClassMustBeFinal errorLevel="suppress" />
+        <!-- Typed class constants require PHP 8.3, but PHP 8.1 is still supported. -->
+        <MissingClassConstType errorLevel="suppress" />
+    </issueHandlers>
 </psalm>

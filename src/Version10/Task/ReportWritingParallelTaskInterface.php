@@ -22,5 +22,6 @@ interface ReportWritingParallelTaskInterface extends ReportWritingTaskInterface,
      *
      * @throws RuntimeException When task initialization fails.
      */
+    #[\Override]
     public function runWithReport(TaskReportInterface $report): void;
 }

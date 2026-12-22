@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace Phpcq\PluginApi\Test\Version10;
 
 use Phpcq\PluginApi\Version10\FixStage;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 use function array_map;
 use function usort;
 
-/** @covers \Phpcq\PluginApi\Version10\FixStage */
+#[CoversClass(FixStage::class)]
 final class FixStageTest extends TestCase
 {
     public function testBackingValues(): void

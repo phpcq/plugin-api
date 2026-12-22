@@ -6,9 +6,10 @@ namespace Phpcq\PluginApi\Test\Version10;
 
 use Phpcq\PluginApi\Version10\Exception\Exception;
 use Phpcq\PluginApi\Version10\Exception\ReportFileNotFoundException;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
-/** @covers \Phpcq\PluginApi\Version10\Exception\ReportFileNotFoundException */
+#[CoversClass(ReportFileNotFoundException::class)]
 final class ReportFileNotFoundExceptionTest extends TestCase
 {
     public function testInstantiation(): void

@@ -49,6 +49,7 @@ trait XmlReportAppenderTrait
                 $this->rootDir     = $rootDir;
             }
 
+            #[\Override]
             public function createFor(TaskReportInterface $report): OutputTransformerInterface
             {
                 return new class (
@@ -81,6 +82,7 @@ trait XmlReportAppenderTrait
                         $this->report      = $report;
                     }
 
+                    #[\Override]
                     public function write(string $data, int $channel): void
                     {
                         if (OutputInterface::CHANNEL_STDOUT === $channel) {
@@ -88,6 +90,7 @@ trait XmlReportAppenderTrait
                         }
                     }
 
+                    #[\Override]
                     public function finish(int $exitCode): void
                     {
                         $this->calledClass::appendBufferTo($this->report, $this->buffer, $this->rootDir);
@@ -127,6 +130,7 @@ trait XmlReportAppenderTrait
                 $this->rootDir     = $rootDir;
             }
 
+            #[\Override]
             public function createFor(TaskReportInterface $report): OutputTransformerInterface
             {
                 return new class (
@@ -167,6 +171,7 @@ trait XmlReportAppenderTrait
                         $this->stdErr      = BufferedLineReader::create();
                     }
 
+                    #[\Override]
                     public function write(string $data, int $channel): void
                     {
                         if (OutputInterface::CHANNEL_STDERR === $channel) {
@@ -176,6 +181,7 @@ trait XmlReportAppenderTrait
                         $this->stdOut->push($data);
                     }
 
+                    #[\Override]
                     public function finish(int $exitCode): void
                     {
                         try {
