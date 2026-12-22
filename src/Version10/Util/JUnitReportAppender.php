@@ -22,6 +22,7 @@ final class JUnitReportAppender implements XmlReportAppenderInterface
 {
     use XmlReportAppenderTrait;
 
+    #[\Override]
     protected function processXml(TaskReportInterface $report): void
     {
         $rootNode = $this->xmlDocument->firstChild;

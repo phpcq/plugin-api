@@ -5,15 +5,14 @@ declare(strict_types=1);
 namespace Phpcq\PluginApi\Test\Version10\Util;
 
 use Phpcq\PluginApi\Version10\Util\BufferedLineReader;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /** @SuppressWarnings(PHPMD.TooManyPublicMethods) */
+#[CoversClass(BufferedLineReader::class)]
 final class BufferedLineReaderTest extends TestCase
 {
-    /**
-     * @covers \Phpcq\PluginApi\Version10\Util\BufferedLineReader::__construct()
-     * @covers \Phpcq\PluginApi\Version10\Util\BufferedLineReader::create()
-     */
     public function testStaticMethodCreateReturnsEmptyInstance(): void
     {
         $buffer = BufferedLineReader::create();
@@ -21,41 +20,34 @@ final class BufferedLineReaderTest extends TestCase
         $this->assertSame(0, $buffer->getLength());
     }
 
-    /**
-     * @covers \Phpcq\PluginApi\Version10\Util\BufferedLineReader::__construct()
-     * @covers \Phpcq\PluginApi\Version10\Util\BufferedLineReader::createFromString()
-     */
     public function testStaticMethodCreateFromStringReturnsInstance(): void
     {
         $buffer = BufferedLineReader::createFromString('abc');
         $this->assertSame(3, $buffer->getLength());
     }
 
-    public function getDataProvider(): array
+    public static function getDataProvider(): array
     {
         return [
             'should return empty string for empty buffer' => [
-                'expected' => '',
-                'data'     => '',
-                'cursor'   => 0,
+                'expected'  => '',
+                'data'      => '',
+                'cursorPos' => 0,
             ],
             'should return entire buffered string for non empty buffer' => [
-                'expected' => 'abc',
-                'data'     => 'abc',
-                'cursor'   => 0,
+                'expected'  => 'abc',
+                'data'      => 'abc',
+                'cursorPos' => 0,
             ],
             'should return entire buffered string non empty, partial read buffer' => [
-                'expected' => 'abc',
-                'data'     => 'abc',
-                'cursor'   => 2,
+                'expected'  => 'abc',
+                'data'      => 'abc',
+                'cursorPos' => 2,
             ],
         ];
     }
 
-    /**
-     * @dataProvider getDataProvider
-     * @covers       \Phpcq\PluginApi\Version10\Util\BufferedLineReader::getData()
-     */
+    #[DataProvider('getDataProvider')]
     public function testGetData(?string $expected, ?string $data, int $cursorPos): void
     {
         $buffer = $this->buildBuffer($data, $cursorPos);
@@ -63,40 +55,37 @@ final class BufferedLineReaderTest extends TestCase
         $this->assertSame($expected, $buffer->getData());
     }
 
-    public function pushProvider(): array
+    public static function pushProvider(): array
     {
         return [
             'should keep empty buffer untouched for empty string' => [
-                'expected'  => '',
-                'buffer'    => '',
-                'cursorPos' => 0,
-                'data'      => ''
+                'expected'   => '',
+                'bufferData' => '',
+                'cursorPos'  => 0,
+                'data'       => ''
             ],
             'should keep non empty buffer untouched for empty string' => [
-                'expected'  => 'abc',
-                'buffer'    => 'abc',
-                'cursorPos' => 0,
-                'data'      => ''
+                'expected'   => 'abc',
+                'bufferData' => 'abc',
+                'cursorPos'  => 0,
+                'data'       => ''
             ],
             'should add string to empty buffer' => [
-                'expected'  => 'abc',
-                'buffer'    => '',
-                'cursorPos' => 0,
-                'data'      => 'abc'
+                'expected'   => 'abc',
+                'bufferData' => '',
+                'cursorPos'  => 0,
+                'data'       => 'abc'
             ],
             'should add string to non empty buffer' => [
-                'expected'  => 'abcdef',
-                'buffer'    => 'abc',
-                'cursorPos' => 0,
-                'data'      => 'def'
+                'expected'   => 'abcdef',
+                'bufferData' => 'abc',
+                'cursorPos'  => 0,
+                'data'       => 'def'
             ],
         ];
     }
 
-    /**
-     * @dataProvider pushProvider
-     * @covers       \Phpcq\PluginApi\Version10\Util\BufferedLineReader::push()
-     */
+    #[DataProvider('pushProvider')]
     public function testCanPushDataIntoBuffer(string $expected, string $bufferData, int $cursorPos, string $data): void
     {
         $buffer = $this->buildBuffer($bufferData, $cursorPos);
@@ -106,31 +95,28 @@ final class BufferedLineReaderTest extends TestCase
         $this->assertSame(strlen($expected), $buffer->getLength());
     }
 
-    public function getLengthProvider(): array
+    public static function getLengthProvider(): array
     {
         return [
             'should return zero for empty buffer' => [
-                'expected' => 0,
-                'data'     => '',
-                'cursor'   => 0,
+                'expected'  => 0,
+                'data'      => '',
+                'cursorPos' => 0,
             ],
             'should return length of entire buffered string for non empty buffer' => [
-                'expected' => 3,
-                'data'     => 'abc',
-                'cursor'   => 0,
+                'expected'  => 3,
+                'data'      => 'abc',
+                'cursorPos' => 0,
             ],
             'should return length of entire buffered string for non empty, partial read buffer' => [
-                'expected' => 3,
-                'data'     => 'abc',
-                'cursor'   => 2,
+                'expected'  => 3,
+                'data'      => 'abc',
+                'cursorPos' => 2,
             ],
         ];
     }
 
-    /**
-     * @dataProvider getLengthProvider
-     * @covers       \Phpcq\PluginApi\Version10\Util\BufferedLineReader::getLength()
-     */
+    #[DataProvider('getLengthProvider')]
     public function testGetLength(?int $expected, ?string $data, int $cursorPos): void
     {
         $buffer = $this->buildBuffer($data, $cursorPos);
@@ -138,7 +124,6 @@ final class BufferedLineReaderTest extends TestCase
         $this->assertSame($expected, $buffer->getLength());
     }
 
-    /** @covers \Phpcq\PluginApi\Version10\Util\BufferedLineReader::isEmpty() */
     public function testIsEmpty(): void
     {
         $this->assertTrue($this->buildBuffer(null, 0)->isEmpty());
@@ -146,13 +131,6 @@ final class BufferedLineReaderTest extends TestCase
         $this->assertFalse($this->buildBuffer('abc', 1)->isEmpty());
     }
 
-    /**
-     * @covers \Phpcq\PluginApi\Version10\Util\BufferedLineReader::getCursorPos()
-     * @covers \Phpcq\PluginApi\Version10\Util\BufferedLineReader::getRemainingBytes()
-     * @covers \Phpcq\PluginApi\Version10\Util\BufferedLineReader::isEOF()
-     * @covers \Phpcq\PluginApi\Version10\Util\BufferedLineReader::setCursorPos()
-     * @covers \Phpcq\PluginApi\Version10\Util\BufferedLineReader::clamp()
-     */
     public function testCanSetCursorPosition(): void
     {
         $buffer = $this->buildBuffer('abcdef', 0);
@@ -178,9 +156,6 @@ final class BufferedLineReaderTest extends TestCase
         $this->assertFalse($buffer->isEOF());
     }
 
-    /**
-     * @covers \Phpcq\PluginApi\Version10\Util\BufferedLineReader::move()
-     */
     public function testCanMoveCursorRelative(): void
     {
         $buffer = $this->buildBuffer('abcdef', 0);
@@ -194,46 +169,43 @@ final class BufferedLineReaderTest extends TestCase
         $this->assertSame(0, $buffer->getCursorPos(), 'Should be clamped to 0 when too low');
     }
 
-    public function locateProvider(): array
+    public static function locateProvider(): array
     {
         return [
             'should return null for empty buffer' => [
                 'expected'  => null,
-                'buffer'    => '',
+                'data'      => '',
                 'cursorPos' => 0,
                 'search'    => "\n"
             ],
             'should return null if not found in non empty buffer' => [
                 'expected'  => null,
-                'buffer'    => 'abc',
+                'data'      => 'abc',
                 'cursorPos' => 0,
                 'search'    => "\n"
             ],
             'should return null if search string is longer than remaining contents' => [
                 'expected'  => null,
-                'buffer'    => 'abc',
+                'data'      => 'abc',
                 'cursorPos' => 0,
                 'search'    => "too-long-to-search"
             ],
             'should return correct delta when found in non empty buffer' => [
                 'expected'  => 3,
-                'buffer'    => "abc\n",
+                'data'      => "abc\n",
                 'cursorPos' => 0,
                 'search'    => "\n"
             ],
             'should return correct delta if found in partial read buffer' => [
                 'expected'  => 1,
-                'buffer'    => "abc\n",
+                'data'      => "abc\n",
                 'cursorPos' => 2,
                 'search'    => "\n"
             ],
         ];
     }
 
-    /**
-     * @dataProvider locateProvider
-     * @covers       \Phpcq\PluginApi\Version10\Util\BufferedLineReader::locate()
-     */
+    #[DataProvider('locateProvider')]
     public function testMethodLocateReturnsCorrectResults(
         ?int $expected,
         ?string $data,
@@ -246,7 +218,7 @@ final class BufferedLineReaderTest extends TestCase
         $this->assertSame($cursorPos, $buffer->getCursorPos(), 'Locate should not move cursor');
     }
 
-    public function fetchProvider(): array
+    public static function fetchProvider(): array
     {
         return [
             'should return null when fetching from empty buffer' => [
@@ -336,10 +308,7 @@ final class BufferedLineReaderTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider fetchProvider
-     * @covers       \Phpcq\PluginApi\Version10\Util\BufferedLineReader::fetch()
-     */
+    #[DataProvider('fetchProvider')]
     public function testFetch(
         ?string $expectedResult,
         int $expectedCursorAfter,
@@ -353,7 +322,7 @@ final class BufferedLineReaderTest extends TestCase
         $this->assertSame($expectedCursorAfter, $buffer->getCursorPos());
     }
 
-    public function peekProvider(): array
+    public static function peekProvider(): array
     {
         return [
             'should return null when fetching from empty buffer' => [
@@ -431,10 +400,7 @@ final class BufferedLineReaderTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider peekProvider
-     * @covers       \Phpcq\PluginApi\Version10\Util\BufferedLineReader::peek()
-     */
+    #[DataProvider('peekProvider')]
     public function testPeek(
         ?string $expectedResult,
         string $data,

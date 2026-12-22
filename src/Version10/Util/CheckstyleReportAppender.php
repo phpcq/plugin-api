@@ -32,6 +32,7 @@ final class CheckstyleReportAppender implements XmlReportAppenderInterface
         'ignore'  => TaskReportInterface::SEVERITY_INFO,
     ];
 
+    #[\Override]
     protected function processXml(TaskReportInterface $report): void
     {
         $rootNode = $this->xmlDocument->firstChild;
@@ -79,7 +80,7 @@ final class CheckstyleReportAppender implements XmlReportAppenderInterface
     /** @psalm-return TDiagnosticSeverity */
     private function getSeverity(DOMElement $errorNode): string
     {
-        $errorType = $this->getXmlAttribute($errorNode, 'severity', 'error');
+        $errorType = $this->getXmlAttribute($errorNode, 'severity', 'error') ?? 'error';
 
         return self::SEVERITY_MAP[$errorType] ?? TaskReportInterface::SEVERITY_MAJOR;
     }
